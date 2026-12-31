@@ -1,0 +1,11 @@
+{
+  "name": "pst-bundle",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "dependencies": {
+    "@hiraokahypertools/pst-extractor": "0.5.0-alpha.2",
+    "buffer": "6.0.3",
+    "esbuild": "0.28.2"
+  }
+}

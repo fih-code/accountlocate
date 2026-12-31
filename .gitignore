@@ -1,0 +1,21 @@
+# Mejl får ALDRIG hamna i repot
+*.mbox
+*.eml
+*.emlx
+*.pst
+*.ost
+*.msf
+*.metadata.json
+mail_*/
+*@*/
+*.zip
+*.tgz
+*.csv
+*.xlsx
+.env*
+
+node_modules/
+.venv/
+__pycache__/
+.claude/settings.local.json
+.DS_Store
