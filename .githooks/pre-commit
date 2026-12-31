@@ -1,9 +1,9 @@
 #!/bin/sh
-# Stoppar mejlfiler och ovanligt stora filer innan de hamnar i historiken.
+# Stops email files and unusually large files before they end up in the history.
 bad=$(git -c core.quotepath=off diff --cached --name-only --diff-filter=ACMR | grep -iE '\.(mbox|emlx?|pst|ost|msf|zip|tgz|csv|xlsx)$|\.metadata\.json$|(^|/)mail_[0-9]|@[^/]*/')
-if [ -n "$bad" ]; then echo "STOPP: ser ut som mejldata:"; echo "$bad"; exit 1; fi
+if [ -n "$bad" ]; then echo "STOP: looks like email data:"; echo "$bad"; exit 1; fi
 git -c core.quotepath=off diff --cached --name-only --diff-filter=ACMR | while IFS= read -r f; do
   n=$(git cat-file -s ":$f" 2>/dev/null || echo 0)
-  if [ "$n" -gt 3000000 ]; then echo "STOPP: $f är större än 3 MB"; exit 1; fi
+  if [ "$n" -gt 3000000 ]; then echo "STOP: $f is larger than 3 MB"; exit 1; fi
 done || exit 1
 python3 build.py --check

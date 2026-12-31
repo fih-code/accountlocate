@@ -103,7 +103,7 @@ def main():
         sys.exit("No .eml files could be read in " + folder)
     print(f"\r{n:,} emails read in {time.time() - start:.0f} seconds. {spam:,} marked as spam, {bad:,} could not be read.")
     print(f"New file ({os.path.getsize(target) / 1e6:.0f} MB): {target}")
-    print("Open hitta-gamla-konton.html, press 'Välj filer' and choose this file.")
+    print("Open find-old-accounts.html, press 'Choose files' and choose this file.")
 
 
 if __name__ == "__main__":

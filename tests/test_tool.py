@@ -1,13 +1,13 @@
-"""Testar den byggda sidan och hjälpskriptet med påhittade mejl. Använder aldrig riktig mejl.
+"""Tests the built page and the helper script with made-up emails. Never uses real email.
 
 python3 -m venv .venv && .venv/bin/pip install playwright==1.* && .venv/bin/python -m playwright install chromium
-.venv/bin/python -m unittest discover tests -v      (sätt CHROME=/sökväg för en egen webbläsare)
+.venv/bin/python -m unittest discover tests -v      (set CHROME=/path to use your own browser)
 """
 import base64, http.server, os, pathlib, re, subprocess, sys, tempfile, threading, time, unittest
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).parent.parent
-PAGE = ROOT / "dist/hitta-gamla-konton.html"
+PAGE = ROOT / "dist/find-old-accounts.html"
 
 
 def mail(sender, subject, to="me@example.se", extra=""):
@@ -70,8 +70,8 @@ class Page(unittest.TestCase):
         f.write_text(text, "utf-8")
         self.p.set_input_files("#ffile", str(f))
         end = time.time() + limit
-        while not self.p.is_visible("#pick"):  # wait_for_function stoppas av sidans CSP
-            self.assertLess(time.time(), end, "inläsningen hängde sig")
+        while not self.p.is_visible("#pick"):  # wait_for_function is blocked by the page's CSP
+            self.assertLess(time.time(), end, "loading hung")
             time.sleep(.05)
 
     def kinds(self, subjects):
@@ -84,20 +84,20 @@ class Page(unittest.TestCase):
     def test_keywords(self):
         a = re.split(r"[|\n]", ACCOUNT)
         got = self.kinds(a)
-        self.assertEqual({s: got.get(s) for s in a}, dict.fromkeys(a, "Konto"))
+        self.assertEqual({s: got.get(s) for s in a}, dict.fromkeys(a, "Account"))
         b = BUY.split("|")
         got = self.kinds(b)
-        self.assertEqual({s: got.get(s) for s in b}, dict.fromkeys(b, "Köp"))
+        self.assertEqual({s: got.get(s) for s in b}, dict.fromkeys(b, "Purchase"))
 
     def test_ads_ignored(self):
         self.load("".join(mail(f"T <x@t{i}.se>", b64(s)) for i, s in enumerate(NONE.split("|"))) + mail("S <x@s.se>", "Verify your account", extra="X-Spam-Flag: YES\n"))
-        self.assertIn("0 troliga", self.p.inner_text("#ht"))
-        self.assertIn("7 mejl lästa, 1 skräpmejl", self.p.inner_text("#hp"))
+        self.assertIn("0 likely accounts", self.p.inner_text("#ht"))
+        self.assertIn("Emails read: 7. Spam skipped: 1.", self.p.inner_text("#hp"))
 
     def test_offline_and_silent(self):
         self.ctx.set_offline(True)
         self.load(mail("Spotify <no-reply@spotify.com>", "Verify your account"))
-        self.assertIn("1 troliga", self.p.inner_text("#ht"))
+        self.assertIn("1 likely account found", self.p.inner_text("#ht"))
         self.assertEqual([u for u in self.requests if not u.startswith("blob:")], [])
 
     def test_xss(self):
@@ -115,22 +115,22 @@ class Page(unittest.TestCase):
         self.assertEqual((bad, self.alerts), ([], []))
 
     def test_csp(self):
-        js = "new Promise(r=>{addEventListener('securitypolicyviolation',e=>r(e.effectiveDirective));%s;setTimeout(()=>r('INTE BLOCKERAD'),1500)})"
+        js = "new Promise(r=>{addEventListener('securitypolicyviolation',e=>r(e.effectiveDirective));%s;setTimeout(()=>r('NOT BLOCKED'),1500)})"
         self.assertEqual(self.p.evaluate(js % "fetch('https://example.com/').catch(()=>0)"), "connect-src")
         self.assertEqual(self.p.evaluate(js % "new Image().src='https://example.com/x.png'"), "img-src")
-        self.assertEqual(self.p.evaluate("new Promise(r=>{const w=new Worker(URL.createObjectURL(new Blob([`addEventListener('securitypolicyviolation',e=>postMessage(e.effectiveDirective));fetch('https://example.com/').catch(()=>0)`])));w.onmessage=e=>r(e.data);setTimeout(()=>r('INTE BLOCKERAD'),3000)})"), "connect-src")
+        self.assertEqual(self.p.evaluate("new Promise(r=>{const w=new Worker(URL.createObjectURL(new Blob([`addEventListener('securitypolicyviolation',e=>postMessage(e.effectiveDirective));fetch('https://example.com/').catch(()=>0)`])));w.onmessage=e=>r(e.data);setTimeout(()=>r('NOT BLOCKED'),3000)})"), "connect-src")
 
     def test_hostile_headers_do_not_hang(self):
         for t in (mail("a" * 900000, "hi"), mail("<" + "a@" * 450000, "hi"), mail("=?utf-8?q?" * 90000, "=?" * 400000), mail("X <a@b.com>", "reset " * 150000)):
             self.load(t, 5)
 
     def test_example_list_is_marked(self):
-        self.assertIn("påhittade", self.p.inner_text("#hp"))
+        self.assertIn("made-up", self.p.inner_text("#hp"))
 
 
 class Files(unittest.TestCase):
     def test_no_network_code(self):
-        for n in ("src/index.html", "src/pst.js", "dist/hitta-gamla-konton.html"):
+        for n in ("src/index.html", "src/pst.js", "dist/find-old-accounts.html"):
             s = (ROOT / n).read_text("utf-8")
             self.assertIsNone(re.search(r"fetch\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource|RTCPeer|importScripts", s), n)
 

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="sv"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fNWPZekmSw+dYqRDvuXcLht88mwgsyP2M12g2qgSl1A=' 'sha256-nfcZysVN11z/aNHDlNlm5QZWNqNIQmVFlJsGBUbgJ9A=' 'sha256-Epo441NijEmzj5TOPX4yz25feogMkDrMOezbZQ0vUG4='; style-src 'unsafe-inline'; worker-src blob:; connect-src 'none'; img-src 'none'; form-action 'none'; base-uri 'none'">
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fNWPZekmSw+dYqRDvuXcLht88mwgsyP2M12g2qgSl1A=' 'sha256-nfcZysVN11z/aNHDlNlm5QZWNqNIQmVFlJsGBUbgJ9A=' 'sha256-TsXp6umcF7ggEbxJHLqEpBTqN7neZ4VClLYfgSZdEtE='; style-src 'unsafe-inline'; worker-src blob:; connect-src 'none'; img-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Hitta gamla konton</title>
-<meta name="claude:search" content="Ett verktyg på svenska som läser en exporterad mejllåda (MBOX, EML eller PST) i webbläsaren och listar tjänster där man troligen har konto. Man väljer behåll eller radera, öppnar raderingslänkar och skapar GDPR-brev. Stengrå sida med svart, tegelrött och en stor tabell. Även: account finder, mailbox scanner, forgotten accounts.">
+<title>Find old accounts</title>
+<meta name="claude:search" content="A tool that reads an exported mailbox (MBOX, EML or PST) in the browser and lists services where you probably have an account. You choose keep or delete, open deletion links and create GDPR letters. Stone grey page with black, brick red and a large table. Also: account finder, mailbox scanner, forgotten accounts.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#171513,#f0ece6);--panel:light-dark(#fff,#24211e);--line:light-dark(#c9c4bc,#443f39);--mute:light-dark(#5c564e,#b3aba0);--brick:light-dark(#b8321a,#ff8a70);--hero:#a92f19}
@@ -32,16 +32,16 @@ button,.btn{cursor:pointer;font-weight:600}
 @media(max-width:680px){.hero{grid-template-columns:minmax(0,1fr)}}
 </style>
 <header class="band hero">
- <div><h1>Hitta gamla konton i din mejl</h1>
- <p>Välj filen du exporterat från din mejl. Sidan letar efter registreringar, lösenordsmejl, kvitton och prenumerationer.</p>
- <h2>Vill du vara säker? Kör utan internet</h2>
- <ol><li>Stäng av internet på datorn.</li><li>Välj din fil. Verktyget fungerar ändå.</li><li>Kopiera listan och stäng sidan innan du ansluter igen.</li></ol>
+ <div><h1>Find old accounts in your email</h1>
+ <p>Choose the file you exported from your email. The page looks for sign-ups, password emails, receipts and subscriptions.</p>
+ <h2>Want to be sure? Run it offline</h2>
+ <ol><li>Turn off the internet on your computer.</li><li>Choose your file. The tool still works.</li><li>Copy the list and close the page before you reconnect.</li></ol>
  <p id="net" role="status"></p></div>
  <div id="drop">
-  <div id="pick"><h2>Släpp din export här</h2><p>MBOX, EML eller Outlooks PST och OST. Zip-filer måste packas upp först.</p>
-   <div class="row"><button id="bfile">Välj filer</button><button id="bdir">Välj mapp</button></div>
-   <p id="safe"><b>Dina mejl laddas inte upp.</b> De läses här i din webbläsare. Webbläsaren kan fråga om du vill ”ladda upp” filerna, men det betyder bara att sidan får läsa dem på din dator.</p></div>
-  <div id="work" hidden><h2 id="wt">Läser …</h2><div id="prog"><i></i></div><p id="wp"></p><div class="row"><button id="stop">Avbryt</button></div></div>
+  <div id="pick"><h2>Drop your export here</h2><p>MBOX, EML or Outlook PST and OST. Zip files must be unpacked first.</p>
+   <div class="row"><button id="bfile">Choose files</button><button id="bdir">Choose folder</button></div>
+   <p id="safe"><b>Your emails are not uploaded.</b> They are read here in your browser. The browser may ask if you want to “upload” the files, but that only means the page may read them on your computer.</p></div>
+  <div id="work" hidden><h2 id="wt">Reading …</h2><div id="prog"><i></i></div><p id="wp"></p><div class="row"><button id="stop">Cancel</button></div></div>
   <p id="err" role="alert" style="margin-top:12px;font-weight:600"></p>
   <input type="file" id="ffile" multiple hidden><input type="file" id="fdir" webkitdirectory multiple hidden>
  </div>
@@ -64,13 +64,13 @@ tr.done b{text-decoration:line-through}td button{display:block;padding:6px 10px;
 </style>
 <main class="band">
  <div id="top"><div><h2 id="ht"></h2><p id="hp"></p></div>
-  <label class="row"><input type="checkbox" id="keep" style="min-height:22px;width:22px;height:22px">Kom ihåg listan på den här datorn</label></div>
+  <label class="row"><input type="checkbox" id="keep" style="min-height:22px;width:22px;height:22px">Remember the list on this computer</label></div>
  <div class="row" id="chips"></div>
- <div class="row" id="bar"><input id="q" type="search" placeholder="Sök tjänst eller adress" aria-label="Sök tjänst eller adress">
-  <select id="sort" aria-label="Sortera"><option value="p">Säkrast träff först</option><option value="old">Längst sedan senaste mejl</option><option value="n">Flest mejl</option><option value="a">A till Ö</option></select>
-  <button id="copy">Kopiera till kalkylark</button><button id="clear">Rensa allt</button></div>
- <table><thead><tr><th style="width:27%">Tjänst</th><th style="width:33%">Varför den är med</th><th style="width:22%">Avveckla</th><th>Ditt val</th></tr></thead><tbody id="tb"></tbody></table>
- <div class="row" id="foot"><button id="more">Visa fler</button><span id="msg" role="status"></span></div>
+ <div class="row" id="bar"><input id="q" type="search" placeholder="Search service or address" aria-label="Search service or address">
+  <select id="sort" aria-label="Sort"><option value="p">Most certain first</option><option value="old">Longest since last email</option><option value="n">Most emails</option><option value="a">A to Z</option></select>
+  <button id="copy">Copy to spreadsheet</button><button id="clear">Clear all</button></div>
+ <table><thead><tr><th style="width:27%">Service</th><th style="width:33%">Why it is listed</th><th style="width:22%">Close it</th><th>Your choice</th></tr></thead><tbody id="tb"></tbody></table>
+ <div class="row" id="foot"><button id="more">Show more</button><span id="msg" role="status"></span></div>
 </main>
 
 <style>
@@ -86,24 +86,24 @@ dialog{border:0;border-radius:6px;background:var(--panel);color:var(--ink);width
 #out .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 40px}
 #out h3{font-size:19px;margin-bottom:6px}#out ul{margin:0;padding-left:20px}#out li{margin-bottom:6px}
 </style>
-<section class="band" id="out"><h2>Vad som stannar och vad som lämnar datorn</h2><div class="g">
- <div><h3>Stannar på din dator</h3><ul><li>Dina mejl och bilagor</li><li>Listan över konton</li><li>Dina val. De sparas bara om du kryssar i Kom ihåg listan, och då i den här webbläsaren.</li></ul></div>
- <div><h3>Lämnar din dator</h3><ul><li>Att du öppnade sidan. Den som driver webbplatsen kan se din IP-adress, som på andra webbplatser.</li><li>Klick på länkar. Sajten ser ditt besök, och en sökning skickar tjänstens namn till DuckDuckGo.</li><li>GDPR-brev och listor som du själv skickar vidare.</li></ul></div>
+<section class="band" id="out"><h2>What stays and what leaves your computer</h2><div class="g">
+ <div><h3>Stays on your computer</h3><ul><li>Your emails and attachments</li><li>The list of accounts</li><li>Your choices. They are saved only if you tick Remember the list, and then only in this browser.</li></ul></div>
+ <div><h3>Leaves your computer</h3><ul><li>The fact that you opened the page. Whoever runs the website can see your IP address, as on other websites.</li><li>Clicks on links. The site sees your visit, and a search sends the name of the service to DuckDuckGo.</li><li>GDPR letters and lists that you send on yourself.</li></ul></div>
 </div></section>
-<section class="band" id="how"><h2>Så exporterar du din mejl</h2><div class="g">
- <div><h3>Proton Mail</h3><ol><li>Ladda ner Proton Mail Export Tool från proton.me.</li><li>Kör exporten.</li><li>Tryck Välj mapp här och peka ut exportmappen.</li></ol></div>
- <div><h3>Gmail</h3><ol><li>Gå till takeout.google.com och välj bara Gmail.</li><li>Ladda ner och packa upp filen.</li><li>Tryck Välj filer och ta filen som slutar på .mbox.</li></ol></div>
- <div><h3>Apple Mail</h3><ol><li>Markera en brevlåda och välj Brevlåda, Exportera brevlåda.</li><li>Tryck Välj mapp och peka ut mappen som slutar på .mbox.</li></ol></div>
- <div><h3>Outlook och Hotmail</h3><ol><li>I klassiska Outlook för Windows: Arkiv, Öppna och exportera, Importera/exportera, Exportera till en fil, Outlook-datafil.</li><li>Stäng Outlook.</li><li>Tryck Välj filer och ta PST-filen.</li></ol></div>
+<section class="band" id="how"><h2>How to export your email</h2><div class="g">
+ <div><h3>Proton Mail</h3><ol><li>Download the Proton Mail Export Tool from proton.me.</li><li>Run the export.</li><li>Press Choose folder here and select the export folder.</li></ol></div>
+ <div><h3>Gmail</h3><ol><li>Go to takeout.google.com and select only Gmail.</li><li>Download and unpack the file.</li><li>Press Choose files and pick the file ending in .mbox.</li></ol></div>
+ <div><h3>Apple Mail</h3><ol><li>Select a mailbox and choose Mailbox, Export Mailbox.</li><li>Press Choose folder and select the folder ending in .mbox.</li></ol></div>
+ <div><h3>Outlook and Hotmail</h3><ol><li>In classic Outlook for Windows: File, Open &amp; Export, Import/Export, Export to a file, Outlook Data File.</li><li>Close Outlook.</li><li>Press Choose files and pick the PST file.</li></ol></div>
 </div></section>
 <section class="band" id="end">
- <p>Sidan läser avsändare, mottagare, ämnesrad, datum och några tekniska rader. Den tolkar inte själva mejltexten. Träffarna är kvalificerade gissningar: konton som aldrig mejlat dig syns inte, och bluffmejl kan ge falska träffar. Logga därför aldrig in via länkar i gamla mejl.</p>
- <p>Sökorden finns på svenska och engelska, och i mindre omfattning på norska, danska och tyska. Oklara är automatiska avsändare som mejlat dig utan att något sökord träffade.</p>
- <p>Ta inte bort en mejladress förrän kontona som använder den är borta. Raderingslänkarna kommer från <a href="https://github.com/jdm-contrib/jdm" target="_blank" rel="noopener">JustDeleteMe</a> (MIT-licens, version 27 december 2026) och kan ha ändrats. PST-läsaren bygger på <a href="https://github.com/HiraokaHyperTools/pst-extractor" target="_blank" rel="noopener">pst-extractor</a> (MIT-licens).</p>
+ <p>The page reads the sender, recipient, subject line, date and a few technical lines. It does not analyse the message text itself. The matches are educated guesses: accounts that never emailed you do not show up, and scam emails can give false matches. So never log in through links in old emails.</p>
+ <p>The search words cover English and Swedish, and to a lesser extent Norwegian, Danish and German. Unclear means automated senders that emailed you without matching any search word.</p>
+ <p>Do not delete an email address until the accounts that use it are gone. The deletion links come from <a href="https://github.com/jdm-contrib/jdm" target="_blank" rel="noopener">JustDeleteMe</a> (MIT licence, version 27 December 2026) and may have changed. The PST reader is based on <a href="https://github.com/HiraokaHyperTools/pst-extractor" target="_blank" rel="noopener">pst-extractor</a> (MIT licence).</p>
 </section>
-<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">GDPR-brev</h2><p id="dto" style="margin-top:6px"></p>
- <textarea id="txt" aria-label="Brevets text"></textarea>
- <div class="row"><button class="pri" id="dcopy">Kopiera brevet</button><button id="dlang">In English</button><button id="dclose">Stäng</button><span id="dmsg" role="status"></span></div></dialog>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">GDPR letter</h2><p id="dto" style="margin-top:6px"></p>
+ <textarea id="txt" aria-label="Letter text"></textarea>
+ <div class="row"><button class="pri" id="dcopy">Copy letter</button><button id="dlang">In Swedish</button><button id="dclose">Close</button><span id="dmsg" role="status"></span></div></dialog>
 
 <script>
 /* Data: JustDeleteMe, github.com/jdm-contrib/jdm, 2026-12-27
@@ -14490,7 +14490,7 @@ return PST;
 </script>
 <script>
 {
-// ---------- Allt i engine() körs i en egen tråd och har ingen nätverkskod ----------
+// ---------- Everything in engine() runs in its own thread and has no network code ----------
 function engine(){
  const TWO=new Set('co.uk org.uk ac.uk gov.uk me.uk com.au net.au org.au co.nz co.jp com.br com.mx com.tr co.za co.in com.sg com.hk com.cn co.kr com.ar com.pl'.split(' '));
  const PEOPLE=new Set('gmail.com googlemail.com hotmail.com hotmail.se outlook.com live.com live.se msn.com yahoo.com yahoo.se icloud.com me.com mac.com proton.me protonmail.com protonmail.ch pm.me telia.com bredband.net comhem.se spray.se passagen.se tele2.se glocalnet.net home.se aol.com gmx.com gmx.net'.split(' '));
@@ -14503,7 +14503,7 @@ function engine(){
   sub:/(your|monthly|annual|premium) (subscription|membership|plan)|subscription (renew|confirm|receipt|will|has|is)|(auto-?|will )renew|free trial|trial (end|expire|start)|payment (failed|declined)|(din|ditt) (prenumeration|abonnemang)|prenumerationen|abonnemanget|förnyas|provperiod|betalningen misslyckades/,
   buy:/order (confirm|number|receipt|#|no\b|has|is|was)|(your|new) ([\w.&-]+ )?(order|receipt|invoice|purchase|booking|ticket)|(receipt|invoice) (for|from|#)|has (been )?shipped|payment (received|confirmation)|orderbekräftelse|ordernummer|(din|ditt|dina) ([\wåäö.&-]+ )?(order|beställning|köp|kvitto|bokning|faktura|biljett|paket|leverans)|kvitto|bokningsbekräftelse|tack för (din beställning|ditt köp|din order)|faktura från/,
   weak:/welcome to|^welcome\b|get started|terms of (service|use)|privacy (policy|notice|statement)|(updat|chang)\w* (to )?(our|the) (terms|policy|policies|user agreement)|user agreement|we('ve| have)? miss(ed)? you|inactive|verify|välkommen (till|som)|^välkommen(?! (på|hem|in|till bords))|kom igång|(användar)?villkor|integritetspolicy|personuppgift|medlemskap|medlemsnummer|som medlem|vi saknar dig|inaktiv/};
- // Utökade sökord: engelska, svenska, norska, danska och tyska
+ // Extended search words: English, Swedish, Norwegian, Danish and German
  const MORE={
   konto:[/security alert|(unusual|suspicious|new) (activity|sign-?in|login|device)|\b(otp|passcode|2fa)\b|(is )?your ([\w.&-]+ )?(code|passcode)\b|(two|2|multi)-?\s?(factor|step) (auth|verif)|magic link|registration (confirm|success|complete|received|details)|(sign|log) ?in to |(login|sign-?in|account|user|registration) (details|information|info|credentials|link|request)|(complete|update|verify|finish) your (\w+ )?profile|your profile|e-?mail (address )?(was |has been |is )?(changed|updated|confirmed|verified)|(you're|you are|you've been) (now )?(in!|registered|a member|signed up)|password|recovery (code|e-?mail)|(delete|deletion of|close|closing|deactivat\w+) your account|friend request|connected to your account|confirm (it's|it’s|it was) you|did you (just )?(sign|log) ?in|account recovery|your registration/,
    /lösenord|inloggningsuppgift|inloggningslänk|användaruppgift|registreringsbekräft|(bekräfta|slutför|bekräftelse på|bekräftelse av) (din |ditt |av )*(registrering|konto|e-?post|mejl|mail|profil)|(din|ditt) ([\wåäöé.&-]+ )?(kod|pinkod|inloggning|profil|användarkonto|kundkonto|medlemskonto)(?![a-zåäö])|tvåstegs|tvåfaktor|(ny|okänd|ovanlig) (enhet|inloggning|aktivitet)|du är nu (medlem|registrerad)|nu är du (medlem|registrerad)|tack för att du (blev|blivit|är) medlem|tack för att du (har )?(registrera|skapa|anmäl)|kundnummer|(ändrad|ny|uppdaterad|verifierad|bekräftad) e-?postadress|logga in på (ditt|mina)|välkommen som (kund|medlem|användare)|vänförfrågan|(ditt|ert) [\wåäöé&. ]{1,30}-konto|konto(bekräftelse|uppgifter|information)|användarnamn|(kod|länk) för (inloggning|att logga in)/,
@@ -14576,7 +14576,7 @@ function engine(){
    tick(part.length)}
   return found}
  async function eml(f){const b=new Uint8Array(await f.slice(0,131072).arrayBuffer()),t=new TextDecoder().decode(b).replace(/^\uFEFF/,''),m=t.search(/\r?\n\r?\n/);header(m<0?t:t.slice(0,m))}
- // Outlook: PST och OST. Läser block för block så att stora filer inte fyller minnet.
+ // Outlook: PST and OST. Reads block by block so that large files do not fill the memory.
  async function pst(f,step){
   const BL=1<<20,cache=new Map();
   const block=async i=>{let b=cache.get(i);if(b)cache.delete(i);else b=new Uint8Array(await f.slice(i*BL,(i+1)*BL).arrayBuffer());cache.set(i,b);if(cache.size>48)cache.delete(cache.keys().next().value);return b};
@@ -14602,57 +14602,58 @@ function engine(){
   const tick=n=>{done+=n;if(Date.now()-lastT>150){lastT=Date.now();post({p:done/size,total,svc:svc.size})}};
   const E=files.filter(f=>/\.eml$/i.test(f.name)),M=files.filter(f=>!/\.eml$/i.test(f.name));
   for(const f of M){try{const h=new Uint8Array(await f.slice(0,4).arrayBuffer());
-    if((h[0]===80&&h[1]===75)||(h[0]===31&&h[1]===139)){bad.push(f.name+' är packad. Packa upp den först.');tick(f.size);continue}
+    if((h[0]===80&&h[1]===75)||(h[0]===31&&h[1]===139)){bad.push(f.name+' is compressed. Unpack it first.');tick(f.size);continue}
     if(h[0]===33&&h[1]===66&&h[2]===68&&h[3]===78){
      let was=0;const x=await pst(f,p=>{const n=p*f.size;tick(n-was);was=n});tick(f.size-was);
-     if(!x.all)bad.push('Hittade inga mejl i '+f.name+'.');else if(x.fail)bad.push(x.fail+' delar av '+f.name+' gick inte att läsa.');continue}
-    if(!await mbox(f,tick)&&(files.length===1||/\.mbox$/i.test(f.name)))bad.push('Hittade inga mejl i '+f.name+'.')}
-   catch(e){bad.push('Kunde inte läsa '+f.name+'.')}}
-  for(let i=0;i<E.length;i+=16){await Promise.all(E.slice(i,i+16).map(async f=>{try{await eml(f)}catch{bad.push('Kunde inte läsa '+f.name+'.')}tick(f.size)}))}
+     if(!x.all)bad.push('Found no emails in '+f.name+'.');else if(x.fail)bad.push(x.fail+(x.fail===1?' part of ':' parts of ')+f.name+' could not be read.');continue}
+    if(!await mbox(f,tick)&&(files.length===1||/\.mbox$/i.test(f.name)))bad.push('Found no emails in '+f.name+'.')}
+   catch(e){bad.push('Could not read '+f.name+'.')}}
+  for(let i=0;i<E.length;i+=16){await Promise.all(E.slice(i,i+16).map(async f=>{try{await eml(f)}catch{bad.push('Could not read '+f.name+'.')}tick(f.size)}))}
   return{...result(),bad}}
  return{header,result,run}}
 
-// ---------- Sidan ----------
+// ---------- The page ----------
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const SITES=window.SITES||[],byDom=new Map(),norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
 for(const s of SITES)for(const d of s[5]){if(!byDom.has(d))byDom.set(d,[]);byDom.get(d).push(s)}
 const site=r=>{if(r.shared)return null;for(const h of[r.dom,...r.hosts]){const a=byDom.get(h);if(a){const l=norm(r.dom.split('.')[0]);return a.find(s=>norm(s[0])===l)||a.slice().sort((x,y)=>x[5].length-y[5].length)[0]}}return null};
-const KIND={konto:'Konto',troligt:'Troligt konto','köp':'Köp',nyhetsbrev:'Nyhetsbrev',oklart:'Oklart'},EV={konto:'Konto',sub:'Prenumeration',buy:'Köp',weak:'Tecken på konto'},DIFF={easy:'Enkelt',medium:'Några steg',hard:'Krångligt',limited:'Begränsat',impossible:'Går inte själv'};
-const VAL=[['','Inte valt'],['behåll','Behåll'],['radera','Radera'],['väntar','Väntar på svar'],['klar','Raderat']];
+const KIND={konto:'Account',troligt:'Likely account','köp':'Purchase',nyhetsbrev:'Newsletter',oklart:'Unclear'},EV={konto:'Account',sub:'Subscription',buy:'Purchase',weak:'Sign of an account'},DIFF={easy:'Easy',medium:'A few steps',hard:'Difficult',limited:'Limited',impossible:'Not possible yourself'};
+// The Swedish keys are internal. They stay so that lists already saved in a browser keep working.
+const VAL=[['','Not chosen'],['behåll','Keep'],['radera','Delete'],['väntar','Waiting for reply'],['klar','Deleted']];
 let list=[],val=Object.create(null),demo=true,meta=null,filt='alla',lim=100,wk=null,open=new Set;
-const LS='hitta-konton-v1',ym=t=>t?new Date(t).toLocaleDateString('sv-SE',{year:'numeric',month:'short'}):'okänt datum';
-const save=()=>{try{if($('keep').checked&&!demo)localStorage.setItem(LS,JSON.stringify({list,val,meta}));else if(!$('keep').checked)localStorage.removeItem(LS)}catch{say('Listan får inte plats i webbläsarens minne.')}};
+const LS='hitta-konton-v1',ym=t=>t?new Date(t).toLocaleDateString('en-GB',{year:'numeric',month:'short'}):'unknown date';
+const save=()=>{try{if($('keep').checked&&!demo)localStorage.setItem(LS,JSON.stringify({list,val,meta}));else if(!$('keep').checked)localStorage.removeItem(LS)}catch{say('The list does not fit in the browser storage.')}};
 let mt;const say=m=>{$('msg').textContent=m;clearTimeout(mt);mt=setTimeout(()=>$('msg').textContent='',5000)};
-const F={alla:['Alla',()=>1],konto:['Konton',r=>r.kind==='konto'],troligt:['Troliga konton',r=>r.kind==='troligt'],sub:['Prenumerationer',r=>r.sub],'köp':['Bara köp',r=>r.kind==='köp'],nyhetsbrev:['Bara nyhetsbrev',r=>r.kind==='nyhetsbrev'],oklart:['Oklara',r=>r.kind==='oklart'],radera:['Att radera',r=>val[r.key]==='radera'||val[r.key]==='väntar']};
+const F={alla:['All',()=>1],konto:['Accounts',r=>r.kind==='konto'],troligt:['Likely accounts',r=>r.kind==='troligt'],sub:['Subscriptions',r=>r.sub],'köp':['Purchases only',r=>r.kind==='köp'],nyhetsbrev:['Newsletters only',r=>r.kind==='nyhetsbrev'],oklart:['Unclear',r=>r.kind==='oklart'],radera:['To delete',r=>val[r.key]==='radera'||val[r.key]==='väntar']};
 const P={konto:0,troligt:1,'köp':2,nyhetsbrev:4,oklart:3};
-const S={p:(a,b)=>P[a.kind]-P[b.kind]||b.n-a.n,old:(a,b)=>(a.last||9e15)-(b.last||9e15),n:(a,b)=>b.n-a.n,a:(a,b)=>a.name.localeCompare(b.name,'sv')};
+const S={p:(a,b)=>P[a.kind]-P[b.kind]||b.n-a.n,old:(a,b)=>(a.last||9e15)-(b.last||9e15),n:(a,b)=>b.n-a.n,a:(a,b)=>a.name.localeCompare(b.name,'en')};
 const view=()=>{const q=$('q').value.toLowerCase().trim();return list.filter(r=>F[filt][1](r)&&(!q||(r.name+' '+r.dom+' '+r.to.join(' ')).toLowerCase().includes(q))).sort(S[$('sort').value])};
 function chips(){$('chips').innerHTML=Object.entries(F).map(([k,[n,f]])=>`<button data-f="${k}" aria-pressed="${k===filt}">${n} ${list.filter(f).length}</button>`).join('')}
 function draw(){
  const v=view(),acc=list.filter(r=>r.kind==='konto'||r.kind==='troligt').length,done=list.filter(r=>val[r.key]==='klar').length;
- $('ht').textContent=demo?'Så här ser resultatet ut':`${acc} troliga konton hittade`;
- $('hp').textContent=demo?'Exempel med påhittade mejl. Det ersätts när du väljer din egen fil.':`${meta.total.toLocaleString('sv-SE')} mejl lästa, ${meta.spam.toLocaleString('sv-SE')} skräpmejl överhoppade. ${meta.other.toLocaleString('sv-SE')} avsändare utan tecken på konto visas inte. ${done} raderade.`;
+ $('ht').textContent=demo?'This is what the result looks like':`${acc} likely account${acc===1?'':'s'} found`;
+ $('hp').textContent=demo?'Example with made-up emails. It is replaced when you choose your own file.':`Emails read: ${meta.total.toLocaleString('en-GB')}. Spam skipped: ${meta.spam.toLocaleString('en-GB')}. Senders hidden because they show no sign of an account: ${meta.other.toLocaleString('en-GB')}. Accounts deleted: ${done}.`;
  chips();
  $('tb').innerHTML=v.slice(0,lim).map(r=>{const s=site(r),i=esc(r.key);
-  return `<tr class="${val[r.key]==='klar'?'done':''}"><td><b>${esc(r.name)}</b><small>${esc(r.dom)}</small>${r.to.length?`<small>Till ${esc(r.to.join(', '))}</small>`:''}</td>
-<td><span class="k ${r.kind}">${KIND[r.kind]}</span>${r.sub?' och prenumeration':''}<small>${r.n} mejl, ${ym(r.first)} till ${ym(r.last)}</small>${r.ex.length?`<details data-k="${i}"${open.has(r.key)?' open':''}><summary>Visa ämnesrader</summary><ul>${r.ex.map(e=>`<li>${EV[e.k]}, ${ym(e.t)}: ${esc(e.s)}</li>`).join('')}</ul></details>`:''}</td>
-<td>${s&&s[1]?`<a href="${esc(s[1])}" target="_blank" rel="noopener noreferrer">Så raderar du ${esc(s[0])}</a><small>${DIFF[s[2]]||''}</small>`:`<a href="https://duckduckgo.com/?q=${encodeURIComponent('radera konto '+(r.shared?r.name:r.dom))}" target="_blank" rel="noopener noreferrer">Sök hur man raderar</a>`}${s&&s[4]?`<details><summary>Tips</summary><small>${esc(s[4])}</small></details>`:''}<button data-g="${i}">GDPR-brev</button></td>
-<td><select data-v="${i}" aria-label="Ditt val för ${esc(r.name)}">${VAL.map(([a,b])=>`<option value="${a}"${(val[r.key]||'')===a?' selected':''}>${b}</option>`).join('')}</select></td></tr>`}).join('')||'<tr><td colspan="4">Inget matchar. Prova ett annat filter eller en annan sökning.</td></tr>';
+  return `<tr class="${val[r.key]==='klar'?'done':''}"><td><b>${esc(r.name)}</b><small>${esc(r.dom)}</small>${r.to.length?`<small>To ${esc(r.to.join(', '))}</small>`:''}</td>
+<td><span class="k ${r.kind}">${KIND[r.kind]}</span>${r.sub?' and subscription':''}<small>${r.n} email${r.n===1?'':'s'}, ${ym(r.first)} to ${ym(r.last)}</small>${r.ex.length?`<details data-k="${i}"${open.has(r.key)?' open':''}><summary>Show subject lines</summary><ul>${r.ex.map(e=>`<li>${EV[e.k]}, ${ym(e.t)}: ${esc(e.s)}</li>`).join('')}</ul></details>`:''}</td>
+<td>${s&&s[1]?`<a href="${esc(s[1])}" target="_blank" rel="noopener noreferrer">How to delete ${esc(s[0])}</a><small>${DIFF[s[2]]||''}</small>`:`<a href="https://duckduckgo.com/?q=${encodeURIComponent('delete account '+(r.shared?r.name:r.dom))}" target="_blank" rel="noopener noreferrer">Search how to delete</a>`}${s&&s[4]?`<details><summary>Tips</summary><small>${esc(s[4])}</small></details>`:''}<button data-g="${i}">GDPR letter</button></td>
+<td><select data-v="${i}" aria-label="Your choice for ${esc(r.name)}">${VAL.map(([a,b])=>`<option value="${a}"${(val[r.key]||'')===a?' selected':''}>${b}</option>`).join('')}</select></td></tr>`}).join('')||'<tr><td colspan="4">Nothing matches. Try another filter or search.</td></tr>';
  $('more').hidden=v.length<=lim}
 $('chips').onclick=e=>{const f=e.target.dataset.f;if(f){filt=f;lim=100;draw();document.querySelector(`[data-f="${f}"]`).focus()}};
 $('q').oninput=$('sort').onchange=()=>{lim=100;draw()};$('more').onclick=()=>{lim+=200;draw()};
 $('tb').addEventListener('toggle',e=>{const k=e.target.dataset.k;if(k)e.target.open?open.add(k):open.delete(k)},true);
 $('tb').onchange=e=>{const k=e.target.dataset.v;if(k===undefined)return;val[k]=e.target.value;e.target.closest('tr').classList.toggle('done',val[k]==='klar');chips();save()};
-$('keep').onchange=()=>{save();say($('keep').checked?(demo?'Din lista sparas när du har läst in en fil.':'Listan sparas i den här webbläsaren.'):'Den sparade listan är borttagen.')};
-const cp=async(t,el,ok)=>{try{await navigator.clipboard.writeText(t);el(ok)}catch{el('Det gick inte att kopiera.')}};
+$('keep').onchange=()=>{save();say($('keep').checked?(demo?'Your list will be saved once you have loaded a file.':'The list is saved in this browser.'):'The saved list has been removed.')};
+const cp=async(t,el,ok)=>{try{await navigator.clipboard.writeText(t);el(ok)}catch{el('Could not copy.')}};
 $('copy').onclick=()=>{const c=s=>{s=String(s??'').replace(/[\t\r\n]+/g,' ');return/^[=+\-@]/.test(s)?"'"+s:s};
- cp([['Tjänst','Domän','Typ','Prenumeration','Mejladress','Antal mejl','Första','Senaste','Val','Raderingslänk'],...view().map(r=>[r.name,r.dom,KIND[r.kind],r.sub?'ja':'',r.to.join(', '),r.n,r.first?new Date(r.first).toLocaleDateString('sv-SE'):'',r.last?new Date(r.last).toLocaleDateString('sv-SE'):'',val[r.key]||'',site(r)?.[1]||''])].map(r=>r.map(c).join('\t')).join('\n'),say,'Kopierat. Klistra in i Excel eller Sheets.')};
-let sure=0;$('clear').onclick=()=>{if(!sure){sure=1;$('clear').textContent='Tryck igen för att rensa';setTimeout(()=>{sure=0;$('clear').textContent='Rensa allt'},4000);return}
- sure=0;$('clear').textContent='Rensa allt';try{localStorage.removeItem(LS)}catch{}$('keep').checked=false;sample();say('Allt är rensat.')};
-// GDPR-brev
-let gr=null,en=false;
+ cp([['Service','Domain','Type','Subscription','Email address','Emails','First','Last','Choice','Deletion link'],...view().map(r=>[r.name,r.dom,KIND[r.kind],r.sub?'yes':'',r.to.join(', '),r.n,r.first?new Date(r.first).toLocaleDateString('sv-SE'):'',r.last?new Date(r.last).toLocaleDateString('sv-SE'):'',val[r.key]?VAL.find(x=>x[0]===val[r.key])?.[1]:'',site(r)?.[1]||''])].map(r=>r.map(c).join('\t')).join('\n'),say,'Copied. Paste into Excel or Sheets.')};
+let sure=0;$('clear').onclick=()=>{if(!sure){sure=1;$('clear').textContent='Press again to clear';setTimeout(()=>{sure=0;$('clear').textContent='Clear all'},4000);return}
+ sure=0;$('clear').textContent='Clear all';try{localStorage.removeItem(LS)}catch{}$('keep').checked=false;sample();say('Everything is cleared.')};
+// GDPR letter
+let gr=null,en=true;
 function letter(){const n=gr.name,a=gr.to[0]||(en?'[your email address]':'[din mejladress]'),s=site(gr);
- $('dto').textContent=s&&s[3]?'Skicka till '+s[3]+' från adressen som kontot gäller.':'Adressen finns oftast i företagets integritetspolicy. Skicka från adressen som kontot gäller.';$('dlang').textContent=en?'På svenska':'In English';$('dmsg').textContent='';
+ $('dto').textContent=s&&s[3]?'Send to '+s[3]+' from the address the account uses.':'The address is usually in the company’s privacy policy. Send from the address the account uses.';$('dlang').textContent=en?'In Swedish':'In English';$('dmsg').textContent='';
  $('txt').value=en?`Subject: Request for erasure under Article 17 GDPR
 
 Hello,
@@ -14680,22 +14681,22 @@ Bekräfta skriftligt när det är klart, inom en månad enligt artikel 12.3.
 
 Med vänlig hälsning
 [ditt namn]`}
-$('tb').onclick=e=>{const k=e.target.dataset.g;if(k===undefined)return;gr=list.find(r=>r.key===k);en=false;letter();$('dlg').showModal()};
-$('dlang').onclick=()=>{en=!en;letter()};$('dclose').onclick=()=>$('dlg').close();$('dcopy').onclick=()=>cp($('txt').value,m=>$('dmsg').textContent=m,'Kopierat.');
-// Visar bara webbläsarens egen uppgift om anslutningen, inget anrop görs
-const net=()=>$('net').textContent=navigator.onLine?'Just nu verkar datorn vara ansluten till internet.':'Just nu verkar datorn vara frånkopplad.';
+$('tb').onclick=e=>{const k=e.target.dataset.g;if(k===undefined)return;gr=list.find(r=>r.key===k);en=true;letter();$('dlg').showModal()};
+$('dlang').onclick=()=>{en=!en;letter()};$('dclose').onclick=()=>$('dlg').close();$('dcopy').onclick=()=>cp($('txt').value,m=>$('dmsg').textContent=m,'Copied.');
+// Only shows the browser's own connection status, no request is made
+const net=()=>$('net').textContent=navigator.onLine?'Your computer appears to be connected to the internet.':'Your computer appears to be offline.';
 net();addEventListener('online',net);addEventListener('offline',net);
-// Inläsning
+// Loading files
 const busy=b=>{$('work').hidden=!b;$('pick').hidden=b};
 function start(fs){
  if(wk)return;$('err').textContent='';const files=[...fs].filter(f=>f.size&&!/\.(json|msf|dat|html?|txt|plist|js|sqlite|jpe?g|png|pdf|db|ini|log|emlx)$/i.test(f.name)&&!/^\./.test(f.name));
- if(!files.length){$('err').textContent='Där fanns inga MBOX-, EML- eller PST-filer.';return}
- busy(true);$('prog').firstChild.style.width='0';$('wt').textContent='Läser …';$('wp').textContent='';
+ if(!files.length){$('err').textContent='No MBOX, EML or PST files were found there.';return}
+ busy(true);$('prog').firstChild.style.width='0';$('wt').textContent='Reading …';$('wp').textContent='';
  const u=URL.createObjectURL(new Blob([`const makePst=${window.makePst};const E=(${engine})();onmessage=async e=>postMessage({done:await E.run(e.data,m=>postMessage(m))})`],{type:'text/javascript'}));
  const stop=()=>{wk?.terminate();wk=null;URL.revokeObjectURL(u);busy(false)};$('stop').onclick=stop;
- wk=new Worker(u);wk.onerror=e=>{e.preventDefault();stop();$('err').textContent='Något gick fel när filen lästes. Prova med en mindre fil eller en annan webbläsare.'};
- wk.onmessage=({data:d})=>{if(!d.done){$('prog').firstChild.style.width=d.p*100+'%';$('wt').textContent=`Läser … ${Math.floor(d.p*100)} %`;$('wp').textContent=`${d.total.toLocaleString('sv-SE')} mejl, ${d.svc.toLocaleString('sv-SE')} avsändare`;return}
-  stop();const r=d.done;$('err').textContent=r.bad.slice(0,3).join(' ')+(r.bad.length>3?` Och ${r.bad.length-3} fel till.`:'');if(!r.total){if(!r.bad.length)$('err').textContent='Hittade inga mejl i det du valde. Din tidigare lista är kvar.';return}
+ wk=new Worker(u);wk.onerror=e=>{e.preventDefault();stop();$('err').textContent='Something went wrong while reading the file. Try a smaller file or another browser.'};
+ wk.onmessage=({data:d})=>{if(!d.done){$('prog').firstChild.style.width=d.p*100+'%';$('wt').textContent=`Reading … ${Math.floor(d.p*100)}%`;$('wp').textContent=`Emails: ${d.total.toLocaleString('en-GB')}. Senders: ${d.svc.toLocaleString('en-GB')}.`;return}
+  stop();const r=d.done;$('err').textContent=r.bad.slice(0,3).join(' ')+(r.bad.length>3?` More problems: ${r.bad.length-3}.`:'');if(!r.total){if(!r.bad.length)$('err').textContent='Found no emails in what you chose. Your previous list is still here.';return}
   if(demo)val={};demo=false;list=r.list;meta={total:r.total,spam:r.spam,other:r.other};filt='alla';lim=100;open.clear();$('q').value='';draw();save();$('ht').scrollIntoView({block:'center'})};
  wk.postMessage(files)}
 $('bfile').onclick=()=>$('ffile').click();$('bdir').onclick=()=>$('fdir').click();
@@ -14704,12 +14705,12 @@ addEventListener('dragover',e=>{e.preventDefault();$('drop').classList.add('over
 async function walk(en,o){if(en.isFile)o.push(await new Promise((a,b)=>en.file(a,b)));else{const r=en.createReader();for(;;){const x=await new Promise((a,b)=>r.readEntries(a,b));if(!x.length)break;for(const y of x)await walk(y,o)}}}
 addEventListener('drop',async e=>{e.preventDefault();$('drop').classList.remove('over');const en=[...e.dataTransfer.items].map(i=>i.webkitGetAsEntry?.()).filter(Boolean),fs=[...e.dataTransfer.files],o=[];
  try{for(const x of en)await walk(x,o);start(o.length?o:fs)}catch{start(fs)}});
-// Exempel, körs genom samma motor som riktiga mejl
+// Example, runs through the same engine as real emails
 function sample(){const E=engine();for(const[f,s,d,u]of[
- ['Spotify <no-reply@spotify.com>','Confirm your account','2 Mar 2012'],['Spotify <no-reply@spotify.com>','Din prenumeration förnyas snart','4 Nov 2025'],
+ ['Spotify <no-reply@spotify.com>','Confirm your account','2 Mar 2012'],['Spotify <no-reply@spotify.com>','Your subscription renews soon','4 Nov 2025'],
  ['Dropbox <no-reply@dropbox.com>','Please verify your email address','11 Sep 2011'],['Dropbox <no-reply@dropbox.com>','New sign-in to Dropbox','3 Jan 2019'],
- ['Skogsbutiken <order@skogsbutiken.example>','Orderbekräftelse 10432','8 May 2017'],['Fotoforum <info@fotoforum.example>','Välkommen som medlem','19 Oct 2009'],
- ['Pinterest <hello@pinterest.com>','Återställ ditt lösenord','6 Jun 2015'],['Veckans recept <nyhet@recept.example>','Tio snabba middagar','1 Dec 2025',1]])E.header(`From: ${f}\nTo: jag@exempel.se\nSubject: ${s}\nDate: ${d} 10:00:00 +0100${u?'\nList-Unsubscribe: <x>':''}`);
+ ['Forest Shop <order@forestshop.example>','Order confirmation 10432','8 May 2017'],['Photo Forum <info@photoforum.example>','We miss you','19 Oct 2009'],
+ ['Pinterest <hello@pinterest.com>','Reset your password','6 Jun 2015'],['Weekly Recipes <news@recipes.example>','Ten quick dinners','1 Dec 2025',1]])E.header(`From: ${f}\nTo: me@mail.example\nSubject: ${s}\nDate: ${d} 10:00:00 +0100${u?'\nList-Unsubscribe: <x>':''}`);
  demo=true;val={};list=E.result().list;filt='alla';draw()}
 sample();try{const o=JSON.parse(localStorage.getItem(LS));if(o?.list){({list,val,meta}=o);demo=false;$('keep').checked=true;draw()}}catch{}
 }

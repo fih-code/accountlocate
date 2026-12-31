@@ -1,7 +1,5 @@
-# Säkerhet
+# Security
 
-Rapportera säkerhetsproblem privat: fliken **Security** här på GitHub, sedan **Report a vulnerability**. Skapa inte ett öppet ärende, och skicka aldrig med riktig mejl.
+Please report security problems privately: the **Security** tab here on GitHub, then **Report a vulnerability**. Do not open a public issue, and never include real email.
 
-Särskilt intressant är allt som kan få sidan att skicka data, köra kod från ett mejl eller hänga sig.
-
-*Please report vulnerabilities privately via Security → Report a vulnerability. Never attach real email.*
+Anything that can make the page send data, run code from an email or hang is of particular interest.

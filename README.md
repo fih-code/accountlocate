@@ -1,42 +1,42 @@
-# accountlocate: Hitta gamla konton
+# accountlocate: Find old accounts
 
-Ett verktyg som läser en exporterad mejllåda och listar tjänster där du troligen har konto, så att du kan avveckla dem. Allt sker i din webbläsare. Mejlen laddas inte upp.
+A tool that reads an exported mailbox and lists services where you probably have an account, so that you can close them. Everything happens in your browser. Your emails are not uploaded.
 
-*Finds forgotten online accounts from an exported mailbox (MBOX, EML, PST/OST). Runs entirely in your browser. The interface is in Swedish.*
+It recognises emails in English and Swedish, and to a lesser extent Norwegian, Danish and German.
 
-## Använd det
+## Use it
 
-1. Ladda ner [`dist/hitta-gamla-konton.html`](dist/hitta-gamla-konton.html) och öppna den i webbläsaren.
-2. Stäng av internet om du vill vara helt säker. Verktyget fungerar ändå.
-3. Välj din exportfil. Sidan beskriver hur du exporterar från Proton Mail, Gmail, Apple Mail och Outlook.
+1. Download [`dist/find-old-accounts.html`](dist/find-old-accounts.html) and open it in your browser.
+2. Turn off the internet if you want to be completely sure. The tool still works.
+3. Choose your export file. The page explains how to export from Proton Mail, Gmail, Apple Mail and Outlook.
 
-**Fryser sidan med en stor export?** Kör `python3 shrink_export.py "/sökväg/till/exporten"` och välj den lilla filen som skapas. Den innehåller avsändare, mottagare, ämnesrad, datum och några tekniska rader, men ingen mejltext eller bilagor. Radera den när du är klar.
+**Does the page freeze with a large export?** Run `python3 shrink_export.py "/path/to/the/export"` and choose the small file it creates. It contains the sender, recipient, subject line, date and a few technical lines, but no message text or attachments. Delete it when you are done.
 
-## Vad som stannar och vad som lämnar datorn
+## What stays and what leaves your computer
 
-- **Stannar:** mejl, bilagor och listan över konton.
-- **Lämnar:** att du besöker en webbplats där sidan ligger, länkar du klickar på och det du själv skickar vidare.
+- **Stays:** emails, attachments and the list of accounts.
+- **Leaves:** the fact that you visit a website hosting the page, links you click and anything you send on yourself.
 
-Den färdiga filen har en innehållspolicy (CSP) som gör att webbläsaren blockerar nätverksanrop från sidan. Kontrollsumman finns i [`dist/SHA256SUMS`](dist/SHA256SUMS). Kontrollera den med `sha256sum -c SHA256SUMS` i mappen `dist`.
+The finished file has a content security policy (CSP) that makes the browser block network requests from the page. The checksum is in [`dist/SHA256SUMS`](dist/SHA256SUMS). Check it with `sha256sum -c SHA256SUMS` in the `dist` folder.
 
-## Begränsningar
+## Limitations
 
-- Träffarna är gissningar utifrån avsändare och ämnesrad. Konton som aldrig har mejlat dig syns inte, och bluffmejl kan ge falska träffar.
-- Testat i Chrome. Firefox, Safari och mycket stora PST-filer är inte testade.
-- Raderingslänkarna kommer från JustDeleteMe och kan vara inaktuella.
+- The matches are guesses based on sender and subject line. Accounts that never emailed you do not show up, and scam emails can give false matches.
+- Tested in Chrome. Firefox, Safari and very large PST files have not been tested.
+- The deletion links come from JustDeleteMe and may be out of date.
 
-## Utveckling
+## Development
 
 ```sh
-git config core.hooksPath .githooks    # stoppar mejlfiler från att checkas in
-python3 build.py                       # bygger dist från src
+git config core.hooksPath .githooks    # stops email files from being committed
+python3 build.py                       # builds dist from src
 python3 -m venv .venv && .venv/bin/pip install 'playwright==1.*'
 .venv/bin/python -m playwright install chromium
 .venv/bin/python -m unittest discover tests -v
 ```
 
-Bifoga aldrig riktiga mejl i ärenden eller tester. Skriv om ämnesrader så att de inte innehåller koder eller personuppgifter.
+Never attach real emails to issues or tests. Rewrite subject lines so that they contain no codes or personal data.
 
-## Licens
+## Licence
 
-MIT, se [LICENSE](LICENSE). Inbäddade komponenter står i [THIRD_PARTY.md](THIRD_PARTY.md). Koden är skriven med hjälp av Claude.
+MIT, see [LICENSE](LICENSE). Embedded components are listed in [THIRD_PARTY.md](THIRD_PARTY.md). The code was written with the help of Claude.

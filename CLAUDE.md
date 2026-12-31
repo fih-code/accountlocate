@@ -1,23 +1,23 @@
-# accountlocate: Hitta gamla konton
+# accountlocate: Find old accounts
 
-Webbsida som läser en exporterad mejllåda lokalt och listar troliga konton. Publikt repo. Ägaren vill ha förklaringar i enkelt språk. Gränssnittet är på svenska.
+Web page that reads an exported mailbox locally and lists likely accounts. Public repo. The owner wants explanations in simple language. The interface is in English. The search words cover both English and Swedish (and some Norwegian, Danish and German) and must keep doing so.
 
-## Regler som inte får brytas
+## Rules that must not be broken
 
-1. **Ingen riktig mejl i repot.** Läs, kopiera eller checka inte in mejlexporter (`*.mbox`, `*.eml`, `*.pst`, `mail_*`), inte heller resultat från dem. Tester använder bara påhittade mejl.
-2. **Ingen nätverkskod** i `src/`: inga anrop, ingen statistik, inga externa skript, typsnitt eller bilder.
-3. **Lätta inte på CSP:n** i `build.py` och kringgå inte `.githooks/pre-commit` (`--no-verify`).
-4. **Allt från mejl är fientlig text.** Kör det genom `esc()` innan det hamnar i HTML, eller använd `textContent`. Korta av långa rubriker före reguljära uttryck.
-5. **Fråga ägaren före** push, publicering, ny release, ändrad synlighet eller nytt beroende.
-6. Inga personuppgifter i kod, commits eller ärenden. Commits ska använda GitHubs noreply-adress.
+1. **No real email in the repo.** Do not read, copy or commit email exports (`*.mbox`, `*.eml`, `*.pst`, `mail_*`), or results from them. Tests use only made-up emails.
+2. **No network code** in `src/`: no requests, no analytics, no external scripts, fonts or images.
+3. **Do not loosen the CSP** in `build.py` and do not bypass `.githooks/pre-commit` (`--no-verify`).
+4. **Everything from an email is hostile text.** Run it through `esc()` before it ends up in HTML, or use `textContent`. Shorten long headers before regular expressions.
+5. **Ask the owner before** a push, publication, new release, change of visibility or new dependency.
+6. No personal data in code, commits or issues. Commits must use GitHub's noreply address.
 
-## Filer
+## Files
 
-- `src/index.html`: sidan. `engine()` körs i en arbetstråd och tolkar mejlen, resten är gränssnitt.
-- `src/sites.js`: raderingslänkar, skapas av `tools/update_sites.py`. `src/pst.js`: PST-läsare, skapas av `tools/pst/build.sh`. Ändra inte de två för hand.
-- `build.py`: bygger `dist/`, som checkas in. Kör den efter varje ändring i `src/`.
-- `shrink_export.py`: krymper stora exporter. Bara Pythons standardbibliotek.
+- `src/index.html`: the page. `engine()` runs in a worker thread and parses the emails, the rest is interface.
+- `src/sites.js`: deletion links, created by `tools/update_sites.py`. `src/pst.js`: PST reader, created by `tools/pst/build.sh`. Do not edit those two by hand.
+- `build.py`: builds `dist/`, which is committed. Run it after every change in `src/`.
+- `shrink_export.py`: shrinks large exports. Python standard library only.
 
-## Arbetsgång
+## Workflow
 
-Ändra i `src/`, kör `python3 build.py`, kör testerna (se README) och visa sedan ändringen. Nya sökord ska få både ett exempel som ska träffa och kontrolleras mot reklam som inte ska träffa.
+Change `src/`, run `python3 build.py`, run the tests (see README) and then show the change. New search words need an example that should match, and must be checked against advertising that should not match.

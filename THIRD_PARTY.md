@@ -1,11 +1,11 @@
-# Inbäddade komponenter
+# Embedded components
 
-| Komponent | Används till | Licens |
+| Component | Used for | Licence |
 |---|---|---|
-| [JustDeleteMe](https://github.com/jdm-contrib/jdm) | Raderingslänkar i `src/sites.js` | MIT (texten står överst i filen) |
-| [pst-extractor](https://github.com/HiraokaHyperTools/pst-extractor) | Läser PST och OST i `src/pst.js` | MIT enligt paketets package.json |
-| [long](https://github.com/dcodeIO/long.js) | Stora heltal, ingår i `src/pst.js` | Apache-2.0 |
-| [pako](https://github.com/nodeca/pako) | Uppackning, ingår i `src/pst.js` | MIT och Zlib |
+| [JustDeleteMe](https://github.com/jdm-contrib/jdm) | Deletion links in `src/sites.js` | MIT (the text is at the top of the file) |
+| [pst-extractor](https://github.com/HiraokaHyperTools/pst-extractor) | Reads PST and OST in `src/pst.js` | MIT according to the package's package.json |
+| [long](https://github.com/dcodeIO/long.js) | Large integers, part of `src/pst.js` | Apache-2.0 |
+| [pako](https://github.com/nodeca/pako) | Decompression, part of `src/pst.js` | MIT and Zlib |
 
 ## pako
 ```

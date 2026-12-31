@@ -1,4 +1,4 @@
-# Mejl får ALDRIG hamna i repot
+# Email must NEVER end up in the repo
 *.mbox
 *.eml
 *.emlx
